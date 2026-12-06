@@ -1,0 +1,238 @@
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/cmdLineParser.cpp -o ./obj/cmdLineParser.o
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/MFPClass.cpp -o ./obj/MFPClass.o
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/AlignClass.cpp -o ./obj/AlignClass.o
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/structureInformationClass.cpp -o ./obj/structureInformationClass.o
+./src/MFPClass.cpp:57:11: warning: variable 'cntr' set but not used [-Wunused-but-set-variable]
+   57 |    size_t cntr = 0;
+      |           ^
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/fastautils.cpp -o ./obj/fastautils.o
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/pdbClass.cpp -o ./obj/pdbClass.o
+1 warning generated.
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/seedAlignmentUtils.cpp -o ./obj/seedAlignmentUtils.o
+./src/pdbClass.cpp:187:31: warning: use of infinity via a macro is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+  187 |                 = dihedralsPhiPsiOmega[2] = INFINITY ;
+      |                                             ^
+./src/pdbClass.cpp:721:23: warning: use of infinity via a macro is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+  721 |                 phi = psi = omega = INFINITY ;
+      |                                     ^
+./src/pdbClass.cpp:776:23: warning: use of infinity via a macro is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+  776 |                 double minhblen_d = INFINITY ;
+      |                                     ^
+./src/pdbClass.cpp:777:23: warning: use of infinity via a macro is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+  777 |                 double minhblen_a = INFINITY ;
+      |                                     ^
+./src/pdbClass.cpp:1264:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1264 |                 sprintf( tstr, "%5u", outline_cntr ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1273:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1273 |                 sprintf( tstr, "%4u", outline_cntr++ ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1279:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1279 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1283:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1283 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1287:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1287 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1331:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1331 |                 sprintf( tstr, "%5u", outline_cntr ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1340:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1340 |                 sprintf( tstr, "%4u", outline_cntr++ ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1347:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1347 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1351:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1351 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1355:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1355 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1364:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1364 |                 sprintf( tstr, "%5u", outline_cntr ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1373:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1373 |                 sprintf( tstr, "%4u", outline_cntr++ ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1380:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1380 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1384:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1384 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:1388:3: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 1388 |                 sprintf( tstr, "%8.3f", t ) ;
+      |                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:2656:4: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 2656 |                         sprintf( mstr, "%u", i ) ;
+      |                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:2704:2: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 2704 |         sprintf( mstr, "_m%lu_c%lu", (unsigned long)modelIndx, (unsigned long)chainIndx ) ;
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+./src/pdbClass.cpp:2743:4: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+ 2743 |                         sprintf( mstr, "%u", i ) ;
+      |                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/geometry3D.cpp -o ./obj/geometry3D.o
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/superpose3D.cpp -o ./obj/superpose3D.o
+./src/superpose3D.cpp:42:3: warning: use of infinity is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+   42 |   numeric_limits<double>::infinity();
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./src/superpose3D.cpp:577:8: warning: variable 'NROT' set but not used [-Wunused-but-set-variable]
+  577 |    int NROT;
+      |        ^
+./src/superpose3D.cpp:752:18: warning: use of infinity is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+  752 |    INFINITYVAL = numeric_limits<double>::infinity();
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./src/superpose3D.cpp:789:18: warning: use of infinity is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+  789 |    INFINITYVAL = numeric_limits<double>::infinity();
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./src/superpose3D.cpp:858:18: warning: use of infinity is undefined behavior due to the currently enabled floating-point options [-Wnan-infinity-disabled]
+  858 |    INFINITYVAL = numeric_limits<double>::infinity();
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/misc.cpp -o ./obj/misc.o
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/Kent.cpp -o ./obj/Kent.o
+5 warnings generated.
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/ivalue.cpp -o ./obj/ivalue.o
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/dp.cpp -o ./obj/dp.o
+./src/misc.cpp:110:10: warning: variable 'scntr' set but not used [-Wunused-but-set-variable]
+  110 |   size_t scntr = 0, tcntr = 0, nMatches = 0 ;
+      |          ^
+./src/misc.cpp:110:21: warning: variable 'tcntr' set but not used [-Wunused-but-set-variable]
+  110 |   size_t scntr = 0, tcntr = 0, nMatches = 0 ;
+      |                     ^
+./src/misc.cpp:239:32: warning: variable 'nMatches' set but not used [-Wunused-but-set-variable]
+  239 |   size_t scntr = 0, tcntr = 0, nMatches = 0 ;
+      |                                ^
+3 warnings generated.
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/em.cpp -o ./obj/em.o
+./src/ivalue.cpp:889:26: warning: variable 'rIT' set but not used [-Wunused-but-set-variable]
+  889 |     double rIA=0, rIS=0, rIT = 0, rITgSA=0;
+      |                          ^
+22 warnings generated.
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64 -c ./src/main.cpp -o ./obj/main.o
+1 warning generated.
+./src/em.cpp:708:12: warning: variable 'nAcceptedExtends' set but not used [-Wunused-but-set-variable]
+  708 |     size_t nAcceptedExtends =0, nAcceptedShrinks=0, nAcceptedshifts=0, nAcceptedRealigns=0;//, nAcceptedRealigns2=0;
+      |            ^
+./src/em.cpp:708:33: warning: variable 'nAcceptedShrinks' set but not used [-Wunused-but-set-variable]
+  708 |     size_t nAcceptedExtends =0, nAcceptedShrinks=0, nAcceptedshifts=0, nAcceptedRealigns=0;//, nAcceptedRealigns2=0;
+      |                                 ^
+./src/em.cpp:708:53: warning: variable 'nAcceptedshifts' set but not used [-Wunused-but-set-variable]
+  708 |     size_t nAcceptedExtends =0, nAcceptedShrinks=0, nAcceptedshifts=0, nAcceptedRealigns=0;//, nAcceptedRealigns2=0;
+      |                                                     ^
+./src/em.cpp:708:72: warning: variable 'nAcceptedRealigns' set but not used [-Wunused-but-set-variable]
+  708 |     size_t nAcceptedExtends =0, nAcceptedShrinks=0, nAcceptedshifts=0, nAcceptedRealigns=0;//, nAcceptedRealigns2=0;
+      |                                                                        ^
+4 warnings generated.
+g++ -O3 -ffast-math -Wall -Wextra -DNDEBUG -m64   -o bin/mmligner ./obj/cmdLineParser.o ./obj/MFPClass.o ./obj/AlignClass.o ./obj/structureInformationClass.o ./obj/fastautils.o ./obj/pdbClass.o ./obj/seedAlignmentUtils.o ./obj/geometry3D.o ./obj/superpose3D.o ./obj/misc.o ./obj/Kent.o ./obj/ivalue.o ./obj/dp.o ./obj/em.o ./obj/main.o

@@ -1,0 +1,40 @@
+{
+  "student": "Белов Данил Валерьевич",
+  "sequence": "MTAASRANPYSIVSLEEDGLHLVTMSGANGFGNGKVHTRRRCRNRFVKKNGQCNIAFANMDEKSQRYLADMFTTCVDIRWRYMLLIFSLAFLASWLLFGV",
+  "length": 100,
+  "sequence_sha256": "60fad961f8ff8985565889687745dae374af988944700765d6a92641d1c7a9ec",
+  "predictors": [
+    "ESMFold",
+    "RoseTTAFold2"
+  ],
+  "aligner": "MMLigner 1.0.2 local CLI (Web returned HTTP 404)",
+  "assembly": 1,
+  "chain": "A",
+  "esmfold": {
+    "version": "1",
+    "copies": 1,
+    "interface": "official ESM Atlas API from Google Colab",
+    "num_recycles": null,
+    "server_settings": "API defaults; recycles not exposed"
+  },
+  "rosettafold2": {
+    "params": "RF2_apr23",
+    "sym": "X",
+    "order": 1,
+    "msa_method": "mmseqs2",
+    "pair_mode": "unpaired_paired",
+    "num_recycles": 6,
+    "max_msa": 256,
+    "random_seed": 0,
+    "num_models": 1,
+    "use_mlm": false,
+    "use_dropout": false,
+    "device": "CPU",
+    "precision": "float32",
+    "python": "3.11.18",
+    "torch": "2.4.0+cu124",
+    "dgl": "1.1.3",
+    "max_extra_msa": 2048
+  },
+  "original_notebooks_commit": "eb061aa6706959fdffe15e86d27ca08083d6ed8d"
+}

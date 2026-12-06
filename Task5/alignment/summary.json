@@ -1,0 +1,9 @@
+{
+  "aligned_pairs": 50,
+  "coverage_esmfold": 0.5,
+  "coverage_rosettafold2": 0.5,
+  "ca_rmsd_A": 6.4252546081848,
+  "mmligner_reported_rmsd_A": 6.42524,
+  "selected_alignment_rank": 1,
+  "selection_rule": "MMLigner maximum compression; other alignments retained"
+}

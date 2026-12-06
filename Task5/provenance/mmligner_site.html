@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>MMLigner: Statistical inference of protein structural alignments using information and compression</title>
+<link rel="stylesheet" type="text/css" media="(min-width:800px)" href="/styles/default.css" />
+<link rel="stylesheet" type="text/css" media="(max-width:799px)" href="/styles/mobile.css" />
+<script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
+<script src="/scripts/menu.js" type="text/javascript"></script>
+<style>
+table.data-table {
+  border: 1px solid black;
+  border-collapse: collapse;
+  text-align:center;
+  margin-left:10px;
+}
+table.data-table th {
+  border: 1px solid black;
+  font-weight:normal;
+  border-collapse: collapse;
+  padding-left:6px;
+  padding-right:6px;
+}
+table.data-table td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  padding:4px;
+}
+table#progtable {
+  margin:0 auto;
+  border-collapse: collapse;
+  margin-bottom:10px;
+}
+table#progtable tr {
+  border-bottom:1px solid black;
+}
+table#progtable th {
+  border-right:1px solid black;
+  padding:4px;
+}
+table#progtable td {
+  border-right:1px solid black;
+  padding:4px;
+  font-size:0.6rem;
+}
+</style>
+</head>
+<body>
+  <div id="main-content">
+    <header>
+      <h1 id="title">MMLigner</h1>
+      <div id="subtitle">
+        Statistical inference of protein structural alignments using information and compression
+      </div>
+      <div id="authorlist">
+        <font color=red>Reference</font>: J. H. Collier,&nbsp; L. Allison,&nbsp; A. M. Lesk,&nbsp; P. J. Stuckey,&nbsp; M. Garcia de la Banda&nbsp; &amp;&nbsp; A. S. Konagurthu, Statistical inference of protein structural alignments using information and compression, Bioinformatics 33(7):1005-1013 2017.  <a href="https://doi.org/10.1093/bioinformatics/btw757"  target="_blank" >[DOI link]</a>  <a href="http://www.biorxiv.org/content/early/2016/06/02/056598"  target="_blank" >[BioRxiv preprint]</a>
+      </div>
+    </header>
+
+    <div id="menu-bar">
+      <ul>
+        <li><a href="/">LCB Home</a></li>
+	<li id="current"><a href="#">MMLigner Home</a></li>
+	<li><a href="contacts.html">Contact</a></li>
+      </ul>
+    </div>
+    <div id="page-content">
+      <div class="whitespace" style="height:20px;"></div>
+      <div id="sub-page-left">
+        <h3>MMLigner Program</h3>
+	<div class="content-box" style="text-align:center;">
+	  <h5>Download or try online</h5>
+	  <hr>
+	  <div style="display:inline-block; width:35%; border:thin dashed black; margin:10px;">
+            <a href="files/mmligner_1.0.2.tar.gz">Source Code</a>
+	  </div>
+	  <div style="display:inline-block; width:50%; border:thin dashed black; margin:10px;">
+	    <a href="mmlignerweb.html">Try online with MMLigner Web</a>
+	  </div>
+	  <div class="whitespace" style="height:20px;"></div>
+	  <table id="progtable">
+	    <tr><th>Platform:</th><th>GNU/Linux</th><th colspan="2">Windows</th><th>OS/X 10.11.4</th></tr>
+	    <tr><th>binary:</th><td><a href="linux/mmligner">1.0.2 (x86_64)</a></td>
+	        <td><a href="win/mmligner64.exe">1.0.2 (x86_64)</a></td>
+            <td><a href="win/mmligner32.exe">1.0.2 (i686)</a></td>
+	        <td><a href="osx/mmligner">1.0.1 (x86_64)</a></td>
+	    </tr>
+	    <tr><th>SHA256:</th>
+            <td><a href="linux/mmligner.sha256">checksum</a></td>
+	        <td><a href="win/mmligner64.exe.sha256">checksum</a></td>
+            <td><a href="win/mmligner32.exe.sha256">checksum</a></td>
+		    <td><a href="osx/mmligner.sha256">checksum</td>
+        </tr>
+	  </table>
+	</div>
+	<div class="content-box">
+	  <h5>Instructions for running MMLigner</h5>
+	  <hr>
+	  <h5>Synopsis:</h5>
+	  <span class="shell-code" style="margin-left:1.5em; padding-bottom:0;"> mmligner FILE1[:CHAINID(S)] FILE2[:CHAINID(S)] [OPTION]...</span><br/>
+	  <div class="whitespace" style="height:5px;"></div>
+	  <h5 style="padding-top:0; padding-bottom:0;">Description:</h5>
+	  <div style="padding-left:1.5em; padding-top:0; padding-bottom:0; font-size:small;">
+	    Align two PDB (protein data bank format) FILEs (default operation).<br/>
+	    A FILE is a Brookhaven protein data bank (PDB) column format data file.<br/>
+	    CHAINID(S) is a string of single character chain identifiers.<br/>
+	    <div class="whitespace" style="height:5px;"></div>
+	    <span style="padding-left:0.5em; font-weight:bold; font-size:small;">--ivalue</span> [ALIGNMENT_FILE]<br/>
+	    <p style="padding-left:2em;">Score ALIGNMENT_FILE (in fasta format) using I-value. Changes default operation: an alignment is not computed. Instead, ALIGNMENT_FILE (FASTA format) is scored using the I-value measure.</p><br/>
+	    <span style="padding-left:0.5em; font-weight:bold; font-size:small;">-o</span> OUTPUT_PREFIX<br/>
+	    <p style="padding-left:2em;">Specify a prefix (OUTPUT_PREFIX) for the filenames on output files.</p><br/>
+	    <span style="padding-left:0.5em; font-weight:bold; font-size:small;">--superpose</span><br/>
+	    <p style="padding-left:2em;">Superimpose the input structures according to the computed alignments (which are given numeric identifiers sorted by compression).</p><br/>
+	  </div>
+	  <h5>Example command line inputs:</h5>
+	  <div style="padding-left:1em; padding-top:0;">
+	    <h6 style="padding-left:0; padding-bottom:0;">Generating an alignment using MMLigner:</h6>
+	    Align chain A of the human haemoglobin protein with chain A of the sperm whale myoglobin protein and produce a transformed PDB file after alignment:<br/>
+	    <span class="code">./mmligner 1HHO.pdb:A 1MBD.pdb:A --superpose</span><br/>
+	    <h6 style="padding-left:0; padding-bottom:0;">Scoring a given alignment using I-value</h6>
+	    Score a given alignment of <span class=shell-code:>wwPDB:1HHO</span> chain A against chain A of <span class=shell-code:>wwPDB:1MBD</span><br/>
+	    <span class="code">./mmligner 1HHO.pdb:A 1MBD.pdb:A --ivalue alignment.fasta</span>
+	  </div>
+	</div>
+	<div class="content-box">
+	  <h5>Instructions for building MMLigner (<a href="./files/mmligner_1.0.2.tar.gz">v1.0.2</a>)</h5>
+	  <hr>
+	  <div style="padding-left:0.5em; padding-top:0; padding-bottom:0; font-size:normal;">
+	    <p>Dependencies: GNUMake or equivalent. A modern C++ compiler. MMLigner is known to build with G++ >=4.2 and clang 703.0.29 on LLVM 7.3.0.
+	       If these dependencies are met, follow these instructions:
+	    </p>
+	    <ol style="padding-left:2em; padding-top:0;">
+	      <li>Download the source code from the <a href="files/mmligner_1.0.2.tar.gz" style="padding:0;">link</a> above.</li>
+          <li>Extract the archive with: <span class="code">tar -xzf <a href="./files/mmligner_1.0.2.tar.gz">mmligner_1.0.2.tar.gz</a></span></li>
+	      <li>Type: <span class="code">cd mmligner_1.0.2/</span></li>
+	      <li>Build MMLigner with: <span class="code">make</pre></li>
+	      <li>The built binary will appear in the <span class="code">bin/</span> subdirectory.</li>
+	    </ol>
+	  </div>
+	</div>
+	<div class="content-box">
+	  <h5>Copyright license</h5>
+	  <hr>
+	  <pre style="font-size:medium;">
+MMLigner is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+MMLigner is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with MMLigner.  If not, see <a href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>.
+	  </pre>
+	</div>
+	<div class="content-box">
+	  <h5>Bug reports</h5>
+	  <hr>
+          <div style="margin:1em;">
+            Please contact the following people for bug reports, web page errors, or questions:
+	    <ul>
+	      <li>Arun Konagurthu &lt;arun DOT konagurthu AT monash DOT edu&gt;</li>
+	      <li>James Collier &lt;james DOT collier412 AT gmail DOT com&gt;</li>
+	    </ul>
+	  </div>
+	</div>
+      </div>
+      <div id="sub-page-right">
+        <h3>Supplementary Material</h3>
+	<div class="content-box">
+	  <h5>Supplementary animated movies of superpositions for alternative alignments generated by MMLigner</h5>
+	  <hr>
+	  <h6 style="padding-bottom:0;color:darkblue;">Click on the superposition thumbnails below to view the animated movies</h6>
+	  <h5 style="padding-bottom:0;">Supplementary Movies S1: 1EID-A vs. 1CCW-A</h5>
+	  <table style="width:100%;padding-top:0;">
+	    <tr>
+	      <td style="text-align:center;vertical-align:top;"><a href="files/1EUDA_1CCWA_1_cofg_mv.gif">(1EUD-A domain 1 vs 1CCW-A)<br/><img src="files/1EUD_1CCW_1_web.gif"/></a></td>
+	      <td style="text-align:center;vertical-align:top;"><a href="files/1EUDA-1CCWA-2_mv.gif">(1EUD-A domain 2 vs 1CCW-A)<br/><img src="files/1EUD_1CCW_2_web.gif"/></a></td>
+	    </tr>
+	    <tr><td style="text-align:center;">(a)</td><td style="text-align:center;">(b)</td></tr>
+	  </table>
+	  <h5 style="padding-bottom:0;">Supplementary Movies S2: d2sasa_ vs. d1jfja_</h5>
+	  <table style="width:100%;padding-top:0;">
+	    <tr>
+	      <td style="text-align:center;vertical-align:top;"><a href="files/rd2sasa_d1jfja_nn_mv.gif">(N-terminal vs N-terminal domains)<br/><img src="files/NN_web.gif"/></a></td>
+	      <td style="text-align:center;vertical-align:top;"><a href="files/d2sasa_d1jfja_nc_mv.gif">(N-terminal vs C-terminal domains)<br/><img src="files/NC_web.gif"/></a></td>
+	    </tr>
+	    <tr><td style="text-align:center;">(a)</td><td style="text-align:center;">(b)</td></tr>
+	    <tr>
+	      <td style="text-align:center;vertical-align:top;"><a href="files/d2sasa_d1jfja_cn_mv.gif">(C-terminal vs N-terminal domains)<br/><img src="files/CN_web.gif"/></a></td>
+	      <td style="text-align:center;vertical-align:top;"><a href="files/nd2sasa_d1jfja_cc_mv.gif">(C-terminal vs C-terminal domains)<br/><img src="files/CC_web.gif"/></a></td>
+	    </tr>
+	    <tr><td style="text-align:center;">(c)</td><td style="text-align:center;">(d)</td></tr>
+	  </table>
+	</div>
+	<div class="content-box">
+	  <h5>SCOP dataset (PIVOT, FAMILY, SUPERFAMILY, FOLD, CLASS, DECOY)</h5>
+	  <hr>
+	  <a href="files/scop_domains.txt">scop_domains.txt</a>
+	</div>
+	<div class="content-box">
+	  <h5>Results for the SCOP dataset using MMLigner</h5>
+	  <hr>
+	  <table class="data-table">
+	    <tr>
+	      <td>Score:</td><th>Coverage</th><th>RMSD</th><th>Dali z-score</th><th>Structal score</th><th>TM-Score</th><th>GDT_TS</th><th>LGA_S3</th><th>SAS</th><th>GSAS</th><th>SI</th><th>MI</th><th>I-value I(A)</th><th>I-value compression</th>
+	    </tr>
+	    <tr>
+	      <td>Data:</td>
+	      <td><a href="files/coverage_mmligner.png">plot</a><br/><a href="files/coverage_mmligner.txt">data</a></td>
+	      <td><a href="files/rmsd_mmligner.png">plot</a><br/><a href="files/rmsd_mmligner.txt">data</a></td>
+	      <td><a href="files/daliz_mmligner.png">plot</a><br/><a href="files/zscore_mmligner.txt">data</a></td>
+	      <td><a href="files/structal_mmligner.png">plot</a><br/><a href="files/structal_mmligner.txt">data</a></td>
+	      <td><a href="files/tmscore_mmligner.png">plot</a><br/><a href="files/tmscore_mmligner.txt">data</a></td>
+	      <td><a href="files/gdtts_mmligner.png">plot</a><br/><a href="files/gdtts_mmligner.txt">data</a></td>
+	      <td><a href="files/lgas3_mmligner.png">plot</a><br/><a href="files/lgas3_mmligner.txt">data</a></td>
+	      <td><a href="files/sas_mmligner.png">plot</a><br/><a href="files/sas_mmligner.txt">data</a></td>
+	      <td><a href="files/gsas_mmligner.png">plot</a><br/><a href="files/gsas_mmligner.txt">data</a></td>
+	      <td><a href="files/si_mmligner.png">plot</a><br/><a href="files/si_mmligner.txt">data</a></td>
+	      <td><a href="files/mi_mmligner.png">plot</a><br/><a href="files/mi_mmligner.txt">data</a></td>
+	      <td><a href="files/ia_mmligner.png">plot</a><br/><a href="files/ia_mmligner.txt">data</a></td>
+	      <td><a href="files/cmp_mmligner.png">plot</a><br/><a href="files/cmp_mmligner.txt">data</a></td>
+	    </tr>
+	  </table>
+	</div>
+	<div class="content-box">
+	  <h5>Results for the SCOP data using other alignment programs</h5>
+	  <hr>
+	  <table class="data-table">
+	    <tr>
+	      <td>Score&#8594;<br/>Aligner&#8595;</td><th>Coverage</th><th>RMSD</th><th>Dali z-score</th><th>Structal score</th><th>TM-Score</th><th>GDT_TS</th><th>LGA_S3</th><th>SAS</th><th>GSAS</th><th>SI</th><th>MI</th><th>I-value I(A)</th><th>I-value compression</th>
+	    </tr>
+	    <tr>
+	      <td>DALI</td>
+	      <td><a href="files/coverage_dali.png">plot</a><br/><a href="files/coverage_dali.txt">data</a></td>
+	      <td><a href="files/rmsd_dali.png">plot</a><br/><a href="files/rmsd_dali.txt">data</a></td>
+	      <td><a href="files/zscore_dali.png">plot</a><br/><a href="files/zscore_dali.txt">data</a></td>
+	      <td><a href="files/structal_dali.png">plot</a><br/><a href="files/structal_dali.txt">data</a></td>
+	      <td><a href="files/tmscore_dali.png">plot</a><br/><a href="files/tmscore_dali.txt">data</a></td>
+	      <td><a href="files/gdtts_dali.png">plot</a><br/><a href="files/gdtts_dali.txt">data</a></td>
+	      <td><a href="files/lgas3_dali.png">plot</a><br/><a href="files/lgas3_dali.txt">data</a></td>
+	      <td><a href="files/sas_dali.png">plot</a><br/><a href="files/sas_dali.txt">data</a></td>
+	      <td><a href="files/gsas_dali.png">plot</a><br/><a href="files/gsas_dali.txt">data</a></td>
+	      <td><a href="files/si_dali.png">plot</a><br/><a href="files/si_dali.txt">data</a></td>
+	      <td><a href="files/mi_dali.png">plot</a><br/><a href="files/mi_dali.txt">data</a></td>
+	      <td><a href="files/ia_dali.png">plot</a><br/><a href="files/ia_dali.txt">data</a></td>
+	      <td><a href="files/cmp_dali.png">plot</a><br/><a href="files/cmp_dali.txt">data</a></td>
+	    </tr>
+	    <tr>
+	      <td>TM-Align</td>
+	      <td><a href="files/coverage_tmalign.png">plot</a><br/><a href="files/coverage_tmalign.txt">data</a></td>
+	      <td><a href="files/rmsd_tmalign.png">plot</a><br/><a href="files/rmsd_tmalign.txt">data</a></td>
+	      <td><a href="files/zscore_tmalign.png">plot</a><br/><a href="files/zscore_tmalign.txt">data</a></td>
+	      <td><a href="files/structal_tmalign.png">plot</a><br/><a href="files/structal_tmalign.txt">data</a></td>
+	      <td><a href="files/tmscore_tmalign.png">plot</a><br/><a href="files/tmscore_tmalign.txt">data</a></td>
+	      <td><a href="files/gdtts_tmalign.png">plot</a><br/><a href="files/gdtts_tmalign.txt">data</a></td>
+	      <td><a href="files/lgas3_tmalign.png">plot</a><br/><a href="files/lgas3_tmalign.txt">data</a></td>
+	      <td><a href="files/sas_tmalign.png">plot</a><br/><a href="files/sas_tmalign.txt">data</a></td>
+	      <td><a href="files/gsas_tmalign.png">plot</a><br/><a href="files/gsas_tmalign.txt">data</a></td>
+	      <td><a href="files/si_tmalign.png">plot</a><br/><a href="files/si_tmalign.txt">data</a></td>
+	      <td><a href="files/mi_tmalign.png">plot</a><br/><a href="files/mi_tmalign.txt">data</a></td>
+	      <td><a href="files/ia_tmalign.png">plot</a><br/><a href="files/ia_tmalign.txt">data</a></td>
+	      <td><a href="files/cmp_tmalign.png">plot</a><br/><a href="files/cmp_tmalign.txt">data</a></td>
+	    </tr>
+	    <tr>
+	      <td>LGA</td>
+	      <td><a href="files/coverage_lga.png">plot</a><br/><a href="files/coverage_lga.txt">data</a></td>
+	      <td><a href="files/rmsd_lga.png">plot</a><br/><a href="files/rmsd_lga.txt">data</a></td>
+	      <td><a href="files/zscore_lga.png">plot</a><br/><a href="files/zscore_lga.txt">data</a></td>
+	      <td><a href="files/structal_lga.png">plot</a><br/><a href="files/structal_lga.txt">data</a></td>
+	      <td><a href="files/tmscore_lga.png">plot</a><br/><a href="files/tmscore_lga.txt">data</a></td>
+	      <td><a href="files/gdtts_lga.png">plot</a><br/><a href="files/gdtts_lga.txt">data</a></td>
+	      <td><a href="files/lgas3_lga.png">plot</a><br/><a href="files/lgas3_lga.txt">data</a></td>
+	      <td><a href="files/sas_lga.png">plot</a><br/><a href="files/sas_lga.txt">data</a></td>
+	      <td><a href="files/gsas_lga.png">plot</a><br/><a href="files/gsas_lga.txt">data</a></td>
+	      <td><a href="files/si_lga.png">plot</a><br/><a href="files/si_lga.txt">data</a></td>
+	      <td><a href="files/mi_lga.png">plot</a><br/><a href="files/mi_lga.txt">data</a></td>
+	      <td><a href="files/ia_lga.png">plot</a><br/><a href="files/ia_lga.txt">data</a></td>
+	      <td><a href="files/cmp_lga.png">plot</a><br/><a href="files/cmp_lga.txt">data</a></td>
+	    </tr>
+	    <tr>
+	      <td>CE</td>
+	      <td><a href="files/coverage_ce.png">plot</a><br/><a href="files/coverage_ce.txt">data</a></td>
+	      <td><a href="files/rmsd_ce.png">plot</a><br/><a href="files/rmsd_ce.txt">data</a></td>
+	      <td><a href="files/zscore_ce.png">plot</a><br/><a href="files/zscore_ce.txt">data</a></td>
+	      <td><a href="files/structal_ce.png">plot</a><br/><a href="files/structal_ce.txt">data</a></td>
+	      <td><a href="files/tmscore_ce.png">plot</a><br/><a href="files/tmscore_ce.txt">data</a></td>
+	      <td><a href="files/gdtts_ce.png">plot</a><br/><a href="files/gdtts_ce.txt">data</a></td>
+	      <td><a href="files/lgas3_ce.png">plot</a><br/><a href="files/lgas3_ce.txt">data</a></td>
+	      <td><a href="files/sas_ce.png">plot</a><br/><a href="files/sas_ce.txt">data</a></td>
+	      <td><a href="files/gsas_ce.png">plot</a><br/><a href="files/gsas_ce.txt">data</a></td>
+	      <td><a href="files/si_ce.png">plot</a><br/><a href="files/si_ce.txt">data</a></td>
+	      <td><a href="files/mi_ce.png">plot</a><br/><a href="files/mi_ce.txt">data</a></td>
+	      <td><a href="files/ia_ce.png">plot</a><br/><a href="files/ia_ce.txt">data</a></td>
+	      <td><a href="files/cmp_ce.png">plot</a><br/><a href="files/cmp_ce.txt">data</a></td>
+	    </tr>
+	    <tr>
+	      <td>FatCat</td>
+	      <td><a href="files/coverage_fatcat.png">plot</a><br/><a href="files/coverage_fatcat.txt">data</a></td>
+	      <td><a href="files/rmsd_fatcat.png">plot</a><br/><a href="files/rmsd_fatcat.txt">data</a></td>
+	      <td><a href="files/zscore_fatcat.png">plot</a><br/><a href="files/zscore_fatcat.txt">data</a></td>
+	      <td><a href="files/structal_fatcat.png">plot</a><br/><a href="files/structal_fatcat.txt">data</a></td>
+	      <td><a href="files/tmscore_fatcat.png">plot</a><br/><a href="files/tmscore_fatcat.txt">data</a></td>
+	      <td><a href="files/gdtts_fatcat.png">plot</a><br/><a href="files/gdtts_fatcat.txt">data</a></td>
+	      <td><a href="files/lgas3_fatcat.png">plot</a><br/><a href="files/lgas3_fatcat.txt">data</a></td>
+	      <td><a href="files/sas_fatcat.png">plot</a><br/><a href="files/sas_fatcat.txt">data</a></td>
+	      <td><a href="files/gsas_fatcat.png">plot</a><br/><a href="files/gsas_fatcat.txt">data</a></td>
+	      <td><a href="files/si_fatcat.png">plot</a><br/><a href="files/si_fatcat.txt">data</a></td>
+	      <td><a href="files/mi_fatcat.png">plot</a><br/><a href="files/mi_fatcat.txt">data</a></td>
+	      <td><a href="files/ia_fatcat.png">plot</a><br/><a href="files/ia_fatcat.txt">data</a></td>
+	      <td><a href="files/cmp_fatcat.png">plot</a><br/><a href="files/cmp_fatcat.txt">data</a></td>
+	    </tr>
+	  </table>
+	</div>
+	<div class="content-box">
+	  <h5>MATLAB scripts</h5>
+	  <hr>
+	  <p><a href="files/plotsGenerator.m">plotsGenerator.m</a></p>
+	</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

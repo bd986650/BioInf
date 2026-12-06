@@ -1,0 +1,15 @@
+{
+  "predictor": "ESMFold v1",
+  "interface": "official ESM Atlas API from Google Colab",
+  "url": "https://api.esmatlas.com/foldSequence/v1/pdb/",
+  "sequence": "MTAASRANPYSIVSLEEDGLHLVTMSGANGFGNGKVHTRRRCRNRFVKKNGQCNIAFANMDEKSQRYLADMFTTCVDIRWRYMLLIFSLAFLASWLLFGV",
+  "length": 100,
+  "chain": "A",
+  "requested_at_utc": "2026-12-06T14:24:25.089856+00:00",
+  "http_status": 200,
+  "elapsed_seconds": 0.28096507799997994,
+  "sha256": "518e813d92f9703237bc9cc2e47c23e855bc843e0cd756b7652d1cacb0a29d58",
+  "server_settings": "API defaults; recycles not exposed by this API",
+  "raw_bfactor_to_0_100_factor": 100.0,
+  "mean_ca_plddt_0_100": 52.82
+}

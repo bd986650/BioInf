@@ -1,0 +1,22 @@
+{
+  "predictor": "RoseTTAFold2",
+  "weights": "RF2_apr23",
+  "interface": "assigned notebook code executed from Google Colab",
+  "device": "CPU",
+  "precision": "float32",
+  "python": "3.11",
+  "torch": "2.4.0+cu124",
+  "dgl": "1.1.3",
+  "e3nn": "0.5.5",
+  "source_notebook_url": "https://raw.githubusercontent.com/sokrypton/ColabFold/eb061aa6706959fdffe15e86d27ca08083d6ed8d/RoseTTAFold2.ipynb",
+  "sequence": "MTAASRANPYSIVSLEEDGLHLVTMSGANGFGNGKVHTRRRCRNRFVKKNGQCNIAFANMDEKSQRYLADMFTTCVDIRWRYMLLIFSLAFLASWLLFGV",
+  "length": 100,
+  "chain": "A",
+  "num_recycles": 6,
+  "seed": 0,
+  "num_models": 1,
+  "msa_method": "mmseqs2",
+  "started_at_utc": "2026-12-06T14:29:36.235430+00:00",
+  "elapsed_seconds": 421.25019436700006,
+  "returncode": 0
+}

@@ -1,0 +1,72 @@
+/content/RoseTTAFold2/network/SE3_network.py:78: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @torch.cuda.amp.autocast(enabled=False)
+compile RoseTTAFold2
+WARNING: using CPU
+jobname: Belov_Task5_RoseTTAFold2_X1_3abd3
+lengths: [100]
+getting unpaired MSA
+  0%|          | 0/150 [elapsed: 00:00 remaining: ?]SUBMIT:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]PENDING:   0%|          | 0/150 [elapsed: 00:00 remaining: ?]Sleeping for 8s. Reason: PENDING
+RUNNING:   0%|          | 0/150 [elapsed: 00:08 remaining: ?]RUNNING:   5%|▌         | 8/150 [elapsed: 00:08 remaining: 02:32]Sleeping for 6s. Reason: RUNNING
+RUNNING:   5%|▌         | 8/150 [elapsed: 00:14 remaining: 02:32]RUNNING:   9%|▉         | 14/150 [elapsed: 00:14 remaining: 02:24]Sleeping for 8s. Reason: RUNNING
+COMPLETE:   9%|▉         | 14/150 [elapsed: 00:23 remaining: 02:24]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:23 remaining: 00:00]COMPLETE: 100%|██████████| 150/150 [elapsed: 00:23 remaining: 00:00]
+- 14:27:03.780 INFO: Input file = Belov_Task5_RoseTTAFold2_X1_3abd3/msa/in_0.a3m
+
+- 14:27:03.780 INFO: Output file = Belov_Task5_RoseTTAFold2_X1_3abd3/msa/out_0.a3m
+
+N=1897 L=100
+/content/RoseTTAFold2/network/predict.py:509: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(True):
+Traceback (most recent call last):
+  File "/content/run_belov_rf2.py", line 269, in <module>
+    pred.predict(inputs=[f"{jobname}/msa.a3m"],
+  File "/content/RoseTTAFold2/network/predict.py", line 425, in predict
+    self.run_prediction(
+  File "/content/RoseTTAFold2/network/predict.py", line 510, in run_prediction
+    logit_s, _, _, logits_pae, p_bind, xyz_prev, alpha, symmsub, pred_lddt, msa_prev, pair_prev, state_prev = self.model(
+                                                                                                              ^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/RoseTTAFold2/network/RoseTTAFoldModel.py", line 106, in forward
+    pair, state = self.templ_emb(
+                  ^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/RoseTTAFold2/network/Embeddings.py", line 297, in forward
+    templ = self.templ_stack(
+            ^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/RoseTTAFold2/network/Embeddings.py", line 169, in forward
+    templ = self.block[i_block](templ, rbf_feat, state, strides, p2p_crop)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/RoseTTAFold2/network/Track_module.py", line 249, in forward
+    rbf_feat = self.emb_rbf(rbf_feat)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/rf2_env/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 117, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 must have the same dtype, but got Float and Half

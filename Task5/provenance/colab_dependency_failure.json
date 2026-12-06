@@ -1,0 +1,12 @@
+{
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "dgl": "0.1.3",
+  "e3nn": "0.5.5",
+  "numpy": "2.4.6",
+  "gpu": "Tesla T4",
+  "error": "ImportError: cannot import name 'Mapping' from 'collections'",
+  "cause": "Original notebook pip install selected legacy dgl 0.1.3; its collections imports are incompatible with Python 3.13",
+  "initial_planned_fix": "Isolated Python 3.11 / PyTorch 2.4 / matching DGL 2.4 cu124 environment",
+  "actual_resolution": "Python 3.11.18 / torch 2.4.0+cu124 / DGL 1.1.3 CPU / float32; completed successfully"
+}

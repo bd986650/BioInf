@@ -1,0 +1,21 @@
+{
+  "url": "https://api.esmatlas.com/foldSequence/v1/pdb/",
+  "method": "POST",
+  "sequence": "MTAASRANPYSIVSLEEDGLHLVTMSGANGFGNGKVHTRRRCRNRFVKKNGQCNIAFANMDEKSQRYLADMFTTCVDIRWRYMLLIFSLAFLASWLLFGV",
+  "requested_at_utc": "2026-12-06T14:16:26.758134+00:00",
+  "http_status": 200,
+  "response_headers": {
+    "Date": "Sun, 06 Dec 2026 14:16:30 GMT",
+    "Content-Type": "chemical/x-pdb",
+    "Content-Length": "66138",
+    "Connection": "close",
+    "x-amzn-RequestId": "18c83db9-e044-4abb-afc0-05c70a632bbe",
+    "Content-Disposition": "attachment; filename=\"result.pdb\"",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "x-amz-apigw-id": "H94pbEaHoAMEgNQ=",
+    "Access-Control-Allow-Methods": "OPTIONS,POST",
+    "X-Amzn-Trace-Id": "Root=1-6b156e3b-4de913ab46b8d5d82ff385ef;Parent=49fd88016a708ab5;Sampled=0;Lineage=1:13a671bf:0"
+  },
+  "elapsed_seconds": 4.046673833
+}

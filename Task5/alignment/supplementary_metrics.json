@@ -1,0 +1,5 @@
+{
+  "all_100_residue_identity_fit_rmsd_A": 21.26515658302554,
+  "method": "Independent Kabsch least-squares fit over positions 1..100; no outlier rejection; supplementary to MMLigner",
+  "mmligner_same_index_pairs": 50
+}

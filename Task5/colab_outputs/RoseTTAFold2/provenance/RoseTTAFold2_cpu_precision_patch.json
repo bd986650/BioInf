@@ -1,0 +1,10 @@
+{
+  "reason": "Upstream predict.py explicitly labels FP16 MSA casts GPU ONLY; CPU inference requires consistent FP32",
+  "original_sha256": "0d697bf3e111b1dc9e3440d132dd76d6926008f82fffc8101419e711f81f3f1b",
+  "patched_sha256": "b91b234c444b5bf51f9084c18bbe3572627a3f0c3835c7ec6c794db77a809538",
+  "changes": [
+    ".half() -> .float() in predict.py",
+    "disable CUDA autocast in predict.py"
+  ],
+  "architecture_and_weights": "unchanged"
+}

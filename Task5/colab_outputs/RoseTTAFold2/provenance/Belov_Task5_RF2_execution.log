@@ -1,0 +1,23 @@
+/content/RoseTTAFold2/network/SE3_network.py:78: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @torch.cuda.amp.autocast(enabled=False)
+compile RoseTTAFold2
+WARNING: using CPU
+jobname: Belov_Task5_RoseTTAFold2_X1_3abd3
+lengths: [100]
+getting unpaired MSA
+- 14:29:49.701 INFO: Input file = Belov_Task5_RoseTTAFold2_X1_3abd3/msa/in_0.a3m
+
+- 14:29:49.701 INFO: Output file = Belov_Task5_RoseTTAFold2_X1_3abd3/msa/out_0.a3m
+
+N=1897 L=100
+/content/RoseTTAFold2/network/predict.py:509: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(False):
+recycle 0 plddt 0.543 pae 21.621 rmsd 21.146
+recycle 1 plddt 0.589 pae 21.438 rmsd 7.239
+recycle 2 plddt 0.608 pae 20.718 rmsd 4.137
+recycle 3 plddt 0.614 pae 20.507 rmsd 2.368
+recycle 4 plddt 0.616 pae 20.329 rmsd 1.502
+recycle 5 plddt 0.612 pae 20.279 rmsd 1.474
+recycle 6 plddt 0.614 pae 20.189 rmsd 1.365
+runtime=406.59 vram=0.00
+RF2_COMPLETED_JOB Belov_Task5_RoseTTAFold2_X1_3abd3 BEST_SEED 0 BEST_PLDDT 0.61572265625

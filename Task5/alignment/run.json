@@ -1,0 +1,19 @@
+{
+  "interface": "local CLI fallback, NOT MMLigner Web",
+  "command": [
+    "/Users/danilbelov/Documents/Codex/2026-11-02/cl/work/task5/tools/mmligner_1.0.2/bin/mmligner",
+    "/Users/danilbelov/Documents/Codex/2026-11-02/cl/work/task5/package/models/ESMFold.pdb:A",
+    "/Users/danilbelov/Documents/Codex/2026-11-02/cl/work/task5/package/models/RoseTTAFold2.pdb:A",
+    "-o",
+    "esmfold_vs_rosettafold2",
+    "--superpose"
+  ],
+  "started_at_utc": "2026-12-06T14:51:07.086521+00:00",
+  "returncode": 0,
+  "chain": "A",
+  "assembly": 1,
+  "models_sha256": {
+    "ESMFold.pdb": "518e813d92f9703237bc9cc2e47c23e855bc843e0cd756b7652d1cacb0a29d58",
+    "RoseTTAFold2.pdb": "5a2b30774262b5377b5a4be2122dc42c778b22625b778312e8853f1e212cb57d"
+  }
+}

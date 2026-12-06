@@ -1,0 +1,5 @@
+*.pdf binary
+*.pse binary
+*.pdb -whitespace
+*.stats -whitespace
+*.log -whitespace

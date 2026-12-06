@@ -1,0 +1,18 @@
+{
+  "esmfold_mean_ca_plddt_0_100": 52.82,
+  "rosettafold2_mean_ca_plddt_0_100": 61.57749999999999,
+  "raw_esmfold_bfactor_scale": "0..1; multiplied by 100 for this comparison only; original PDB unchanged",
+  "raw_rosettafold2_bfactor_scale": "0..100 from RF2 writepdb",
+  "N_terminal_1_46": {
+    "ESMFold": 43.58695652173913,
+    "RoseTTAFold2": 43.33608695652173
+  },
+  "span_47_100_not_all_aligned": {
+    "ESMFold": 60.68518518518518,
+    "RoseTTAFold2": 77.11648148148149
+  },
+  "C_terminal_80_100": {
+    "ESMFold": 79.71428571428571,
+    "RoseTTAFold2": 81.2242857142857
+  }
+}

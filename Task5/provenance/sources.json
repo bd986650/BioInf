@@ -1,0 +1,15 @@
+{
+  "colabfold_commit": "eb061aa6706959fdffe15e86d27ca08083d6ed8d",
+  "notebook_sha256": {
+    "ESMFold_original.ipynb": "1b6ca7169d872eeebc974f9281268c8479cae3d3462e9252698490e877c774a1",
+    "RoseTTAFold2_original.ipynb": "bb00a53152bafd3569a1fcf4eace90919286d2dec9fd10effecffcd531bae6a7"
+  },
+  "mmligner_source_url": "https://lcb.infotech.monash.edu.au/mmligner/files/mmligner_1.0.2.tar.gz",
+  "mmligner_source_sha256": "0208e8fd1eb0492a13d1bfcba53a7a97f96023f18e3982e334962f0ce1c69f07",
+  "pymol_version": "3.2.0a0.post5859",
+  "notebook_execution_status": "Both completed in Google Colab; actual executed snapshots and all prediction outputs exported",
+  "esmfold_route": "ESM Atlas API from Colab",
+  "rosettafold2_route": "Assigned notebook code; CPU float32 compatibility patch; original weights",
+  "mmligner_route": "Local official 1.0.2 fallback; Web HTTP 404",
+  "rosettafold2_commit": "4b273b95ba05ce7524d225bfe1711b8fa76a6a11"
+}

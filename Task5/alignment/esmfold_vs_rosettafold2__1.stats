@@ -1,0 +1,7 @@
+Structure Sizes =   100 100
+Coverage        =   50       
+RMSD            =   6.42524 A
+I(A)            =   57.7081 bits
+NULL(S & T)     =   7121.74 bits
+I(A & <S,T>)    =   7068.56 bits
+Compression     =   53.1744 bits (+ve better; -ve worse)

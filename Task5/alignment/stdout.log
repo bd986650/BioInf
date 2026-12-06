@@ -1,0 +1,40 @@
+[0;37;1;44mMMLigner (v1.0.2): Minimum Message Length (MML) alignment of protein structures [0;0m
+[0;1;37;1;46m   Authors:[0;1;37;1;46m    Collier, Allison, Lesk, Stuckey, Garcia de la Banda, Konagurthu. [0m
+[1;37;1;46m   Reference:[0;1;37;1;46m  Bioinformatics. 33(7):1005-1013, 2017.                           [0m
+
+Parsing Brookhaven PDB      ...els/ESMFold.pdb:A   nResi = 100   [ [32;4mOK[0m ]
+Parsing Brookhaven PDB      ...oseTTAFold2.pdb:A   nResi = 100   [ [32;4mOK[0m ]
+Computing MMLigner alignment...
+...building MFP Library                                          [ [32;4mOK[0m ]
+...filtering MFP library                                                  100.000 %[ [32;4mOK[0m ]
+...clustering filtered MFP library                               [ [32;4mOK[0m ]
+...generating seed alignments                                             100.000 %[ [32;4mOK[0m ] 1 seed
+...expectation maximization on seed alignments using I-value...
+   ...perturbing seed alignment 1 of 1            0.000   %         2.000   %         4.000   %         6.000   %         8.000   %         10.000  %         12.000  %         14.000  %         16.000  %         18.000  %         20.000  %         22.000  %         24.000  %         26.000  %         28.000  %         30.000  %         32.000  %         34.000  %         36.000  %         38.000  %         40.000  %         42.000  %         100.000 %      [ [32;4mOK[0m ]
+   [only 1 resultant alignment is significant]
+Writing aligment output to  [33;4mesmfold_vs_rosettafold2__1.afasta[0m [ [32;4mOK[0m ]
+Writing alignment stats to  [33;4mesmfold_vs_rosettafold2__1.stats[0m  [ [32;4mOK[0m ]
+Writing superposed pdb to   [33;4mrosettafold2_superposed__1.pdb[0m       [ [32;4mOK[0m ]
+Summary:
+Alignment 1 stats
+Structure Sizes =   100, 100
+Coverage        =   50       
+RMSD            =     6.425 A
+I(A)            =    57.708 bits
+NULL(S & T)     =  7121.739 bits
+I(A & <S,T>)    =  7068.564 bits
+Compression     =    53.174 bits (+ve better; -ve worse)
+-------
+[ [32;4m ALL DONE!!![0m ]
+[36;4m.                                    -=o0o=-                                   .[0m
+[36;3m|                                   REFERENCE                                  |[0m
+[33;3m| J.Collier, L.Allison, A.Lesk, P.Stuckey, M.Garcia de la Banda, A.Konagurthu  |
+| Statistical inference of protein structural alignments using information and |
+| compression, Bioinformatics. 33(7):1005-1013, 2017.                          |[0m
+[35;3m| DOI: https://doi.org/10.1093/bioinformatics/btw757                           |[0m
+[36;4m|                                    -=o0o=-                                   |[0m
+[37;2m| See other LCB structural bioinformatics tools:                               |[0m
+[37;2m|  * MUSTANG: http://lcb.infotech.monash.edu.au/mustang                        |[0m
+[37;2m|  * SST    : http://lcb.infotech.monash.edu.au/sstweb                         |[0m
+[37;2m|  * SUPER  : http://lcb.infotech.monash.edu.au/super                          |[0m
+[37;2m|-------------------------------------0o.o0------------------------------------|[0m
