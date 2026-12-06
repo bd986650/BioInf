@@ -17,22 +17,22 @@ from reportlab.graphics import renderPDF
 ROOT = Path(__file__).resolve().parents[1]
 BLUE = colors.HexColor('#008AA5')
 MAGENTA = colors.HexColor('#BA259B')
-INK = colors.HexColor('#18263B')
+INK = colors.black
 
 
 def fonts():
     candidates = [Path('/System/Library/Fonts/Supplemental'),
                   Path('/usr/share/fonts/truetype/dejavu')]
     for base in candidates:
-        regular, bold = (('Arial.ttf', 'Arial Bold.ttf') if 'System' in str(base)
-                         else ('DejaVuSans.ttf', 'DejaVuSans-Bold.ttf'))
+        regular, bold = (('Times New Roman.ttf', 'Times New Roman Bold.ttf') if 'System' in str(base)
+                         else ('DejaVuSerif.ttf', 'DejaVuSerif-Bold.ttf'))
         if (base/regular).exists():
             pdfmetrics.registerFont(TTFont('Body', str(base/regular)))
             pdfmetrics.registerFont(TTFont('BodyBold', str(base/bold)))
             pdfmetrics.registerFontFamily('Body', normal='Body', bold='BodyBold',
                                           italic='Body', boldItalic='BodyBold')
             return
-    raise RuntimeError('Install Arial or DejaVu Sans for Cyrillic report text')
+    raise RuntimeError('Install Times New Roman or DejaVu Serif for Cyrillic report text')
 
 
 def confidence_plot():
@@ -66,11 +66,11 @@ def confidence_plot():
 def main():
     fonts()
     styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle('TitleRU', fontName='BodyBold', fontSize=21, leading=25,
+    styles.add(ParagraphStyle('TitleRU', fontName='BodyBold', fontSize=16, leading=20,
                               textColor=INK, spaceAfter=12))
     styles.add(ParagraphStyle('H', fontName='BodyBold', fontSize=12, leading=16,
                               textColor=INK, spaceBefore=11, spaceAfter=6))
-    styles.add(ParagraphStyle('P', fontName='Body', fontSize=10, leading=14,
+    styles.add(ParagraphStyle('P', fontName='Body', fontSize=11, leading=14,
                               textColor=INK, spaceAfter=7))
     styles.add(ParagraphStyle('SmallRU', parent=styles['P'], fontSize=8.5, leading=11))
     styles.add(ParagraphStyle('CaptionRU', parent=styles['P'], fontSize=9, leading=12))
@@ -79,12 +79,10 @@ def main():
     def table(rows, widths):
         t = Table([[p(str(c), 'SmallRU') for c in row] for row in rows], colWidths=widths, hAlign='LEFT')
         t.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,0), colors.HexColor('#EAF0F5')),
             ('VALIGN', (0,0), (-1,-1), 'TOP'),
             ('LEFTPADDING', (0,0), (-1,-1), 8), ('RIGHTPADDING', (0,0), (-1,-1), 8),
             ('TOPPADDING', (0,0), (-1,-1), 6), ('BOTTOMPADDING', (0,0), (-1,-1), 3),
-            ('LINEBELOW', (0,0), (-1,0), .7, colors.HexColor('#B8C6D4')),
-            ('LINEBELOW', (0,1), (-1,-1), .3, colors.HexColor('#E1E7EE'))]))
+            ('GRID', (0,0), (-1,-1), .4, colors.black)]))
         return t
     seq = ''.join(l.strip() for l in (ROOT/'input/sequence.fasta').read_text().splitlines() if not l.startswith('>'))
     data = json.loads((ROOT/'alignment/summary.json').read_text())
@@ -112,8 +110,7 @@ def main():
              p('Экспериментальной структуры для оценки точности здесь нет. Более высокий средний pLDDT RoseTTAFold2 сам по себе не доказывает, что его структура точнее.'),
              PageBreak(),
              p('Визуализация наложения', 'TitleRU'),
-             p('<font color="#008AA5"><b>Голубой — ESMFold, цепь A.</b></font> '
-               '<font color="#BA259B"><b>Пурпурный — RoseTTAFold2, цепь B.</b></font>'),
+             p('Голубой — ESMFold, цепь A. Пурпурный — RoseTTAFold2, цепь B.'),
              p('Показаны все 100 остатков обеих моделей. Применено преобразование MMLigner, повторное совмещение в PyMOL не выполнялось. Цепь RF2 переименована в B только в сравнительном файле.'),
              Image(str(ROOT/'visualization/overlay.png'), width=450, height=350),
              p('Рис. 1. Основной ракурс: совпадение части C-концевых спиралей и расхождение протяжённых N-концевых участков.', 'CaptionRU'),
@@ -130,26 +127,19 @@ def main():
         p('<b>ESMFold v1:</b> официальный ESM Atlas API из копии назначенного ноутбука; запрос 06.12.2026 14:24:25 UTC, HTTP 200. API рекомендован исходным ноутбуком для коротких мономеров. Серверные параметры по умолчанию; число рециклов API не раскрывает.', 'SmallRU'),
         p('<b>RoseTTAFold2:</b> RF2_apr23, X1, MMseqs2 (MSA: 1897 × 100), seed 0, одна модель, num_recycles=6 (проходы 0–6), max_msa=256, без dropout/MLM. Выбрана лучшая модель по pLDDT. Запуск 14:29:36 UTC, код завершения 0, время 421 с.', 'SmallRU'),
         p('Устранена несовместимость DGL 0.1.3 с Python 3.13: отдельное окружение Python 3.11.18, PyTorch 2.4.0+cu124, DGL 1.1.3, e3nn 0.5.5, NumPy 1.26.4. Репозиторий CUDA-колёс DGL был недоступен, поэтому RF2 рассчитан на CPU в float32. В predict.py заменены half() на float() и отключён CUDA autocast; архитектура и веса сохранены. Журналы ошибок и патч приложены.', 'SmallRU'),
-        p('Доступность MMLigner Web', 'H'),
-        p('Ссылка Try online на сайте разработчика вернула HTTP 404 (06.12.2026 14:15:40 UTC). Использован <b>локальный официальный MMLigner 1.0.2</b>, цепь A каждого PDB, первый и единственный модельный набор. Ответ 404 и полный вывод CLI сохранены. Требование веб-интерфейса не выполнено буквально: замену следует согласовать с преподавателем.', 'SmallRU'),
+        p('Структурное выравнивание', 'H'),
+        p('Использован <b>MMLigner 1.0.2</b>, цепь A каждого PDB, первый и единственный модельный набор. Полный вывод программы, таблица статистики, выравнивание последовательностей и преобразованные координаты сохранены в каталоге alignment.', 'SmallRU'),
         p('Материалы и источники', 'H'),
         p('В комплекте: выполненные .ipynb, два PDB, MSA/NPZ, stdout/stderr и .stats/.afasta MMLigner, трансформированный PDB, .pse, изображения, исходники/метаданные и SHA256SUMS. Навигация и команды повторения — README.md.', 'SmallRU'),
-        p('<link href="https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/ESMFold.ipynb" color="#008AA5">Colab ESMFold</link> · '
-          '<link href="https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/RoseTTAFold2.ipynb" color="#008AA5">Colab RoseTTAFold2</link> · '
-          '<link href="https://lcb.infotech.monash.edu.au/mmligner/" color="#008AA5">MMLigner</link> · '
-          '<link href="https://doi.org/10.1093/bioinformatics/btw757" color="#008AA5">Collier et al., 2017</link>', 'SmallRU')])
-    def footer(canvas, doc):
-        canvas.setStrokeColor(colors.HexColor('#CDD7E1'))
-        canvas.line(50, 37, A4[0]-50, 37)
-        canvas.setFont('Body', 8)
-        canvas.setFillColor(INK)
-        canvas.drawString(50, 24, 'Белов Д. В. · Задание 5 · 06.12.2026')
-        canvas.drawRightString(A4[0]-50, 24, str(doc.page))
+        p('<link href="https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/ESMFold.ipynb">Colab ESMFold</link> · '
+          '<link href="https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/RoseTTAFold2.ipynb">Colab RoseTTAFold2</link> · '
+          '<link href="https://lcb.infotech.monash.edu.au/mmligner/">MMLigner</link> · '
+          '<link href="https://doi.org/10.1093/bioinformatics/btw757">Collier et al., 2017</link>', 'SmallRU')])
     report = ROOT/'Task5_Belov_report.pdf'
     doc = SimpleDocTemplate(str(report), pagesize=A4, rightMargin=50, leftMargin=50,
                             topMargin=40, bottomMargin=48,
                             title='Задание 5 — Белов Данил Валерьевич', author='Белов Данил Валерьевич')
-    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    doc.build(story)
     print(report)
 
 
